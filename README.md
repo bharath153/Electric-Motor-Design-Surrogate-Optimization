@@ -304,20 +304,9 @@ The MATLAB–Python–PlatEMO workflow exports:
 - Torque-versus-torque-ripple visualizations
 - Data for comparison between SVR and neural-network surrogates
 
-A conceptual Pareto front is shown below:
+### Interpreting the Pareto front
 
-```text
-Electromagnetic Torque
-          ^
-          |                         ●
-          |                    ●
-          |               ●
-          |          ●
-          |     ●
-          +--------------------------------> Torque Ripple
-```
-
-Every point represents a non-dominated motor configuration. Improving one objective beyond a Pareto-optimal point requires sacrificing performance in at least one other objective.
+Compare candidate designs using electromagnetic torque and torque ripple. A non-dominated design has no feasible competitor that is at least as good in both objectives and strictly better in one. Review the exported objective values and constraint status before selecting a design for high-fidelity verification.
 
 ---
 
