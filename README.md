@@ -40,6 +40,12 @@ This repository presents the work developed for the MSc thesis:
 
 ---
 
+## Repository contents
+
+This repository documents the thesis workflow and includes a Python surrogate reference and MATLAB team procedures. It does not include the full dataset, trained models, PlatEMO problem implementation, or the thesis PDF. The workflow below describes the research process. It cannot be reproduced end to end from this repository alone.
+
+The team procedures reference external data and model files such as `Mot_C_red.csv`, `bnds.mat` and `net_base.mat`. Obtain authorized access to the required inputs and dependencies before running them. Verify redistribution rights for competition data and team materials.
+
 ## Overview
 
 Designing an electric traction motor is a multidisciplinary optimization problem involving electromagnetic, thermal, and mechanical requirements.
@@ -167,7 +173,7 @@ The thesis also compares surrogate-model performance across teams participating 
 
 ## MATLAB–Python Integration
 
-The machine-learning models are trained in Python and called directly from MATLAB during optimization.
+In the documented workflow, MATLAB calls Python-trained models during optimization.
 
 The integration architecture consists of three layers.
 
@@ -187,23 +193,7 @@ A custom PlatEMO problem class defines:
 - Thermal and mechanical constraints
 - The Python surrogate call used during candidate evaluation
 
-A representative MATLAB–Python call is:
-
-```matlab
-result = pyrunfile( ...
-    "surrogate.py", ...
-    "output", ...
-    x = py.list(solution) ...
-);
-```
-
-The Python interpreter is configured from MATLAB using:
-
-```matlab
-pyenv(Version="C:\Path\To\Python\python.exe");
-```
-
-This approach allows MATLAB to use the Python models without launching a separate Python interface manually.
+The documented interface passes a design vector from MATLAB to Python and returns predicted performance quantities. The repository does not include a complete runnable interface or the trained model files.
 
 ### 3. Optimization Layer
 
@@ -295,7 +285,7 @@ NSGA-III is selected because its reference-direction mechanism helps preserve di
 
 ## Optimization Outputs
 
-The MATLAB–Python–PlatEMO workflow exports:
+The documented MATLAB–Python–PlatEMO workflow is intended to export:
 
 - Pareto-optimal objective values
 - Corresponding motor-design variables
@@ -349,23 +339,11 @@ This contest context provides a structured benchmark for comparing surrogate-mod
 
 ---
 
-## Reproducing the Workflow
+## Reproduction scope
 
-The complete engineering sequence is:
+The documented research workflow prepares motor data, trains surrogate models, connects Python predictions to MATLAB and searches for trade-offs with NSGA-III. The files here are reference materials. A complete run also requires the authorized dataset, trained models, the custom MATLAB problem and compatible external tools.
 
-1. Prepare and normalize the motor dataset in Python.
-2. Split the data into training and testing subsets.
-3. Train SVR and neural-network surrogate models.
-4. Save the trained models locally.
-5. Configure MATLAB to use the correct Python interpreter through `pyenv`.
-6. Define the custom PlatEMO optimization problem.
-7. Call the Python surrogate for every candidate design.
-8. Run NSGA-III using the selected population and generation settings.
-9. Export objective values, variables, and constraint information.
-10. Visualize and interpret the Pareto front.
-11. Validate selected designs using high-fidelity simulations.
-
-> Exact script names and folder paths should match the files included in this repository. Avoid documenting commands or directories that are not actually present.
+See `python_reference/SurrogateModel.py` and `team_procedures/` for the included code. Validate selected designs with high-fidelity simulation before engineering use.
 
 ---
 
@@ -415,9 +393,7 @@ Potential extensions include:
 
 ## Thesis
 
-The complete thesis document is available in this repository:
-
-[**Read the full MSc thesis**](Parthiban_Thesis_PrintVersion.pdf)
+The full thesis is not included in this repository. The citation below identifies the work.
 
 ---
 
